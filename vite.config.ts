@@ -7,10 +7,28 @@ import viteTsConfigPaths from 'vite-tsconfig-paths'
 import tailwindcss from '@tailwindcss/vite'
 import { nitro } from 'nitro/vite'
 
+// Shared handler to suppress "use client" directive warnings
+const suppressUseClientWarnings = (
+  warning: { code?: string; message?: string },
+  warn: (warning: { code?: string; message?: string }) => void,
+) => {
+  if (
+    warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
+    warning.message?.includes('"use client"')
+  ) {
+    return
+  }
+  warn(warning)
+}
+
 const config = defineConfig({
   plugins: [
     devtools(),
-    nitro(),
+    nitro({
+      rollupConfig: {
+        onwarn: suppressUseClientWarnings,
+      },
+    }),
     // this is the plugin that enables path aliases
     viteTsConfigPaths({
       projects: ['./tsconfig.json'],
@@ -21,16 +39,7 @@ const config = defineConfig({
   ],
   build: {
     rollupOptions: {
-      onwarn(warning, warn) {
-        // Suppress "use client" directive warnings from dependencies
-        if (
-          warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
-          warning.message.includes('"use client"')
-        ) {
-          return
-        }
-        warn(warning)
-      },
+      onwarn: suppressUseClientWarnings,
     },
   },
   test: {
