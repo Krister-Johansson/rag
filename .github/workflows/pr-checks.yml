@@ -27,10 +27,7 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci --legacy-peer-deps
-
-      - name: Generate Convex types
-        run: npx convex codegen
+        run: npm ci
 
       - name: Typecheck
         run: npm run typecheck
