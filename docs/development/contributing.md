@@ -25,16 +25,16 @@ npm run dev     # Terminal 2
 
 ## Available Scripts
 
-| Command | Description |
-| ------- | ----------- |
-| `npm run dev` | Start Vite dev server |
-| `npx convex dev` | Start Convex dev server |
-| `npm run build` | Build for production |
-| `npm run typecheck` | Run TypeScript checks |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Check Prettier formatting |
-| `npm run check` | Run all checks |
-| `npm run fix` | Auto-fix lint/format issues |
+| Command             | Description                 |
+| ------------------- | --------------------------- |
+| `npm run dev`       | Start Vite dev server       |
+| `npx convex dev`    | Start Convex dev server     |
+| `npm run build`     | Build for production        |
+| `npm run typecheck` | Run TypeScript checks       |
+| `npm run lint`      | Run ESLint                  |
+| `npm run format`    | Check Prettier formatting   |
+| `npm run check`     | Run all checks              |
+| `npm run fix`       | Auto-fix lint/format issues |
 
 ## Pull Request Process
 

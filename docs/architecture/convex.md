@@ -13,7 +13,7 @@ Stores uploaded document metadata:
 ```typescript
 files: defineTable({
   name: v.string(),
-  storageId: v.id("_storage"),
+  storageId: v.id('_storage'),
   type: v.string(),
   size: v.number(),
 })
@@ -25,7 +25,7 @@ Stores document chunks with embeddings:
 
 ```typescript
 chunks: defineTable({
-  fileId: v.id("files"),
+  fileId: v.id('files'),
   text: v.string(),
   embedding: v.array(v.float64()),
 })
@@ -77,10 +77,10 @@ messages: defineTable({
 The app uses Convex's built-in vector search:
 
 ```typescript
-const results = await ctx.vectorSearch("chunks", "by_embedding", {
+const results = await ctx.vectorSearch('chunks', 'by_embedding', {
   vector: queryEmbedding,
   limit: 5,
-});
+})
 ```
 
 This finds the most semantically similar chunks to the user's question.

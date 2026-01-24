@@ -13,17 +13,17 @@ RAG Chat is a modern chat application that uses **Retrieval-Augmented Generation
 
 ## Tech Stack
 
-| Package | Description |
-| ------- | ----------- |
-| [Convex](https://convex.dev/) | Backend platform with real-time sync |
-| [@convex-dev/agent](https://github.com/get-convex/agent) | AI agent framework for Convex |
-| [@convex-dev/rag](https://github.com/get-convex/convex-rag) | RAG for Convex |
-| [TanStack Router](https://tanstack.com/router) | Type-safe routing for React |
-| [React](https://react.dev/) | UI library |
-| [Vite](https://vite.dev/) | Build tool and dev server |
-| [Tailwind CSS](https://tailwindcss.com/) | Utility-first CSS framework |
-| [shadcn/ui](https://ui.shadcn.com/) | Re-usable UI components |
-| [OpenRouter](https://openrouter.ai/) | AI model provider |
+| Package                                                     | Description                          |
+| ----------------------------------------------------------- | ------------------------------------ |
+| [Convex](https://convex.dev/)                               | Backend platform with real-time sync |
+| [@convex-dev/agent](https://github.com/get-convex/agent)    | AI agent framework for Convex        |
+| [@convex-dev/rag](https://github.com/get-convex/convex-rag) | RAG for Convex                       |
+| [TanStack Router](https://tanstack.com/router)              | Type-safe routing for React          |
+| [React](https://react.dev/)                                 | UI library                           |
+| [Vite](https://vite.dev/)                                   | Build tool and dev server            |
+| [Tailwind CSS](https://tailwindcss.com/)                    | Utility-first CSS framework          |
+| [shadcn/ui](https://ui.shadcn.com/)                         | Re-usable UI components              |
+| [OpenRouter](https://openrouter.ai/)                        | AI model provider                    |
 
 ## Features
 

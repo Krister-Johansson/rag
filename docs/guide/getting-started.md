@@ -43,6 +43,7 @@ npx convex dev
 ```
 
 Follow the prompts to:
+
 1. Log in to your Convex account
 2. Create a new project or link to an existing one
 3. The command will start the Convex development server

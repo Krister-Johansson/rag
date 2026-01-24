@@ -12,6 +12,7 @@ export default [
       '*.config.js',
       'src/components/ai-elements/**',
       'src/components/ui/**',
+      'docs/.vitepress/**',
     ],
   },
   ...tanstackConfig,

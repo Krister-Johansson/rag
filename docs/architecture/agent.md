@@ -15,13 +15,13 @@ The agent uses the `@convex-dev/agent` framework to:
 ## Agent Configuration
 
 ```typescript
-import { Agent } from "@convex-dev/agent";
+import { Agent } from '@convex-dev/agent'
 
 const agent = new Agent({
-  model: "openai/gpt-4o", // via OpenRouter
+  model: 'openai/gpt-4o', // via OpenRouter
   instructions: `You are a helpful assistant that answers questions 
     based on the provided documents. Always cite your sources.`,
-});
+})
 ```
 
 ## RAG Pipeline
@@ -29,6 +29,7 @@ const agent = new Agent({
 ### 1. Query Processing
 
 When a user sends a message, the agent:
+
 - Extracts the core question
 - Generates an embedding for similarity search
 
@@ -40,7 +41,7 @@ Vector search finds relevant chunks:
 const relevantChunks = await vectorSearch(query, {
   limit: 5,
   threshold: 0.7,
-});
+})
 ```
 
 ### 3. Prompt Construction
@@ -62,6 +63,7 @@ Answer the user's question: {question}
 ### 4. Response Generation
 
 The AI generates a response that:
+
 - Answers based on the retrieved context
 - Cites specific documents
 - Acknowledges when information isn't available
@@ -73,6 +75,7 @@ Responses stream in real-time using Convex subscriptions, providing immediate fe
 ## Model Selection
 
 Users can choose from various models via OpenRouter:
+
 - GPT-4o (default)
 - Claude 3.5 Sonnet
 - Gemini Pro

@@ -66,10 +66,10 @@ TanStack Router file-based routes:
 
 ## Configuration Files
 
-| File | Purpose |
-| ---- | ------- |
+| File               | Purpose               |
+| ------------------ | --------------------- |
 | `convex.config.ts` | Convex project config |
-| `vite.config.ts` | Vite build config |
-| `tsconfig.json` | TypeScript config |
-| `eslint.config.js` | ESLint rules |
-| `components.json` | shadcn/ui config |
+| `vite.config.ts`   | Vite build config     |
+| `tsconfig.json`    | TypeScript config     |
+| `eslint.config.js` | ESLint rules          |
+| `components.json`  | shadcn/ui config      |

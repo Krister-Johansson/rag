@@ -2,8 +2,8 @@
 layout: home
 
 hero:
-  name: "RAG Chat"
-  text: "AI-Powered Document Chat"
+  name: 'RAG Chat'
+  text: 'AI-Powered Document Chat'
   tagline: Upload documents and chat with an AI that retrieves relevant context from your files.
   actions:
     - theme: brand
