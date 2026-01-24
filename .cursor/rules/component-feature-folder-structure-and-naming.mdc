@@ -1,0 +1,45 @@
+---
+description: Conventions for multi-file component “feature folders” in src/components
+globs: src/components/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Component feature folder structure & naming
+
+Use these conventions when a UI feature is implemented as a **folder of related files** under `src/components/<feature>/`.
+
+## Folder + entrypoint
+
+- **Folder name**: use **kebab-case** (e.g. `table-files`, `app-sidebar`, `button-upload`).
+- **Entrypoint**: use `index.tsx` as the orchestrator for the feature folder.
+  - Export the primary component(s) (e.g. `export function TableFiles() { ... }`).
+  - Re-export supporting pieces when they’re part of the public API (e.g. `export { TableFilesSkeleton } from './<feature>.skeleton'`).
+
+## File naming inside a feature folder
+
+- **Prefix all sibling files with the folder name**:
+  - Pattern: `<feature>.<topic>.tsx`
+  - Examples: `table-files.columns.tsx`, `table-files.search-results.tsx`, `table-files.empty-state.tsx`
+- **Keep one responsibility per file**: one component/config/types module per file.
+- **Avoid new barrel files** inside feature folders; prefer explicit imports between siblings.
+
+## Common “topic” modules (optional, use when relevant)
+
+- **Types**: `<feature>.types.ts`
+  - Export `type` aliases for shared props/rows/result shapes.
+- **Table columns**: `<feature>.columns.tsx`
+  - Export a `const` named `<featurePrefix>Columns` when relevant (e.g. `tableFilesColumns`).
+- **UI states**: `<feature>.(empty-state|skeleton|search-results|search-empty-state).tsx`
+
+## Exports and symbol naming
+
+- **No default exports** in `src/components/**`.
+- **Components**: PascalCase, typically prefixed by the feature name
+  - Example: `TableFiles`, `TableFilesSearchResults`, `TableFilesEmptyState`
+- **Non-components**: camelCase
+  - If it’s feature-specific and exported, prefer a `<featurePrefix>*` prefix (e.g. `tableFilesColumns`).
+
+## Import style
+
+- **Sibling modules**: use relative imports (e.g. `./<feature>.types`, `./<feature>.columns`).
+- **Shared UI/utilities**: use path aliases (e.g. `@/components/ui/...`, `@/lib/...`).
