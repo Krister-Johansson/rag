@@ -7,7 +7,6 @@ import {
   Upload,
   XCircle,
 } from 'lucide-react'
-import { FILE_STATUS } from '../../convex/shared'
 import type { FileStatus } from '../../convex/shared'
 import type { LucideIcon } from 'lucide-react'
 
@@ -16,7 +15,7 @@ import type { LucideIcon } from 'lucide-react'
 // =============================================================================
 
 // Re-export from shared Convex module (single source of truth)
-export { FILE_STATUS, type FileStatus }
+export type { FileStatus }
 
 interface FileStatusConfig {
   label: string
@@ -115,7 +114,7 @@ export const UPLOAD_STATUS_CONFIG: Record<UploadStatus, UploadStatusConfig> = {
 // TAG COLORS
 // =============================================================================
 
-export const TAG_COLORS = {
+const TAG_COLORS = {
   default: 'default',
   blue: 'blue',
   green: 'green',
@@ -187,7 +186,7 @@ const TAG_COLOR_CONFIG: Record<TagColor, TagColorConfig> = {
  * Get a consistent color for a tag based on its name.
  * Uses a simple hash to assign colors deterministically.
  */
-export function getTagColor(tag: string): TagColor {
+function getTagColor(tag: string): TagColor {
   const colors = Object.keys(TAG_COLORS).filter(
     (c) => c !== 'default',
   ) as Array<TagColor>

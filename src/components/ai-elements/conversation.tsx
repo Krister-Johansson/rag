@@ -138,5 +138,4 @@ export {
   Conversation,
   ConversationContent,
   ConversationScrollButton,
-  useConversation,
 }

@@ -1,16 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { cancel, format, render } from 'timeago.js'
-
-// Utility function to format time ago (non-reactive)
-export function formatTimeAgo(datetime: Date | number | string): string {
-  const date =
-    datetime instanceof Date
-      ? datetime
-      : typeof datetime === 'number'
-        ? new Date(datetime)
-        : new Date(datetime)
-  return format(date, 'en_US')
-}
+import { cancel, render } from 'timeago.js'
 
 interface TimeAgoProps {
   datetime: Date | number | string

@@ -414,18 +414,12 @@ function groupModelsByProvider(
 }
 
 export {
-  getProviderFromModelId,
-  groupModelsByProvider,
   ModelSelector,
   ModelSelectorContent,
-  ModelSelectorEmpty,
   ModelSelectorFilteredList,
-  ModelSelectorGroup,
   ModelSelectorInput,
-  ModelSelectorItem,
   ModelSelectorList,
   ModelSelectorName,
   ModelSelectorTrigger,
-  useModelSelector,
   useOpenRouterModels,
 }

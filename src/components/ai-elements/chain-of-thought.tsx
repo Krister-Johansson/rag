@@ -157,32 +157,10 @@ function ChainOfThoughtSearchResult({
   )
 }
 
-interface ChainOfThoughtImageProps extends HTMLAttributes<HTMLDivElement> {
-  caption?: string
-  children: ReactNode
-}
-
-function ChainOfThoughtImage({
-  caption,
-  className,
-  children,
-  ...props
-}: ChainOfThoughtImageProps) {
-  return (
-    <div className={cn('flex flex-col gap-2', className)} {...props}>
-      <div className="flex items-center justify-center rounded-lg bg-muted/50 p-6">
-        {children}
-      </div>
-      {caption && <p className="text-sm text-muted-foreground">{caption}</p>}
-    </div>
-  )
-}
-
 export {
   ChainOfThought,
   ChainOfThoughtContent,
   ChainOfThoughtHeader,
-  ChainOfThoughtImage,
   ChainOfThoughtSearchResult,
   ChainOfThoughtSearchResults,
   ChainOfThoughtStep,
