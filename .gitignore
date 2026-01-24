@@ -12,3 +12,7 @@ count.txt
 .vinxi
 todos.json
 convex/_generated
+
+# VitePress
+docs/.vitepress/cache
+docs/.vitepress/dist

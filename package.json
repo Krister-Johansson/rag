@@ -36,7 +36,10 @@
     "format:write": "prettier . --write",
     "cspell": "npx --yes cspell@9.2.1 --config .vscode/cspell.json \"src/**/*\" \"convex/**/*\" \"example-docs/**/*\"",
     "check": "npm run typecheck && npm run lint && npm run format && npm run cspell && npm run test && npm run build",
-    "fix": "npm run format:write && eslint . --fix"
+    "fix": "npm run format:write && eslint . --fix",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
   },
   "dependencies": {
     "@base-ui/react": "^1.1.0",
@@ -115,6 +118,7 @@
     "prettier": "^3.5.3",
     "typescript": "^5.7.2",
     "vite": "^7.1.7",
+    "vitepress": "^1.6.3",
     "vitest": "^3.0.5",
     "web-vitals": "^5.1.0"
   }

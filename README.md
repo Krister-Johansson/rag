@@ -1,6 +1,7 @@
 # RAG Chat Application
 
 [![GitHub](https://img.shields.io/github/license/Krister-Johansson/rag)](https://github.com/Krister-Johansson/rag)
+[![PR Checks](https://github.com/Krister-Johansson/rag/actions/workflows/pr-checks.yml/badge.svg)](https://github.com/Krister-Johansson/rag/actions/workflows/pr-checks.yml)
 [![TypeScript](https://img.shields.io/badge/TypeScript-93.9%25-blue)](https://github.com/Krister-Johansson/rag)
 
 > **Proof of Concept** — This project was built as a proof of concept to demonstrate RAG (Retrieval-Augmented Generation) capabilities using Convex and AI agents. It is not intended for production use without further development and testing.
@@ -88,9 +89,19 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 | `npm run check`        | Run all checks (typecheck, lint, format, test, build) |
 | `npm run fix`          | Auto-fix linting and formatting issues                |
 
+## Documentation
+
+Full documentation is available at [https://krister-johansson.github.io/rag/](https://krister-johansson.github.io/rag/)
+
+To run documentation locally:
+
+```bash
+npm run docs:dev
+```
+
 ## Contributing
 
-This is a proof of concept project. Feel free to fork and experiment!
+Contributions are welcome! Please read the [Contributing Guide](CONTRIBUTING.md) and [Code of Conduct](CODE_OF_CONDUCT.md) before submitting a pull request.
 
 ## License
 
