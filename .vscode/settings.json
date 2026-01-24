@@ -1,0 +1,6 @@
+{
+  "cSpell.words": ["envar", "luxon", "OPENROUTER", "timeago"],
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}
