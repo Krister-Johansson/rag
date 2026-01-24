@@ -11,3 +11,7 @@ count.txt
 .output
 .vinxi
 todos.json
+
+# VitePress
+docs/.vitepress/cache
+docs/.vitepress/dist

@@ -1,0 +1,6 @@
+{
+  "cSpell.configFile": ".vscode/cspell.json",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  }
+}
