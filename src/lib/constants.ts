@@ -18,7 +18,7 @@ import type { LucideIcon } from 'lucide-react'
 // Re-export from shared Convex module (single source of truth)
 export { FILE_STATUS, type FileStatus }
 
-export interface FileStatusConfig {
+interface FileStatusConfig {
   label: string
   color: string
   bgColor: string
@@ -26,7 +26,7 @@ export interface FileStatusConfig {
   isLoading?: boolean
 }
 
-export const FILE_STATUS_CONFIG: Record<FileStatus, FileStatusConfig> = {
+export const FILE_STATUS_CONFIG = {
   pending: {
     label: 'Pending',
     color: 'text-amber-500',
@@ -60,7 +60,7 @@ export const FILE_STATUS_CONFIG: Record<FileStatus, FileStatusConfig> = {
     bgColor: 'bg-destructive/10',
     icon: AlertCircle,
   },
-}
+} satisfies Record<FileStatus, FileStatusConfig>
 
 // =============================================================================
 // UPLOAD STATUS (Client-side upload progress)
@@ -75,7 +75,7 @@ export const UPLOAD_STATUS = {
 
 export type UploadStatus = (typeof UPLOAD_STATUS)[keyof typeof UPLOAD_STATUS]
 
-export interface UploadStatusConfig {
+interface UploadStatusConfig {
   label: string
   color: string
   bgColor: string
@@ -127,15 +127,15 @@ export const TAG_COLORS = {
   cyan: 'cyan',
 } as const
 
-export type TagColor = (typeof TAG_COLORS)[keyof typeof TAG_COLORS]
+type TagColor = (typeof TAG_COLORS)[keyof typeof TAG_COLORS]
 
-export interface TagColorConfig {
+interface TagColorConfig {
   bg: string
   text: string
   border: string
 }
 
-export const TAG_COLOR_CONFIG: Record<TagColor, TagColorConfig> = {
+const TAG_COLOR_CONFIG: Record<TagColor, TagColorConfig> = {
   default: {
     bg: 'bg-secondary',
     text: 'text-secondary-foreground',

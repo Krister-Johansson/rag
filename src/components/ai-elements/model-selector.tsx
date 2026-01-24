@@ -428,5 +428,4 @@ export {
   ModelSelectorTrigger,
   useModelSelector,
   useOpenRouterModels,
-  type OpenRouterModel,
 }

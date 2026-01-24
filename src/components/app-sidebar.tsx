@@ -11,7 +11,7 @@ import {
   Trash2Icon,
 } from 'lucide-react'
 import { api } from '../../convex/_generated/api'
-import { formatTimeAgo } from '@/components/time-ago'
+import { TimeAgo } from '@/components/time-ago'
 import {
   Sidebar,
   SidebarContent,
@@ -163,9 +163,10 @@ export function AppSidebar() {
                               <span className="w-full truncate font-medium text-foreground">
                                 {thread.title || 'New Chat'}
                               </span>
-                              <span className="text-xs text-muted-foreground">
-                                {formatTimeAgo(thread._creationTime)}
-                              </span>
+                              <TimeAgo
+                                datetime={thread._creationTime}
+                                className="text-xs text-muted-foreground"
+                              />
                             </div>
                           </Link>
                         </SidebarMenuButton>
