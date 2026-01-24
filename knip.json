@@ -5,6 +5,25 @@
   "ignoreIssues": {
     "src/components/ui/**": ["files", "exports", "types", "nsExports", "nsTypes"]
   },
+  "ignoreDependencies": [
+    "@base-ui/react",
+    "@fontsource-variable/inter",
+    "@tanstack/react-devtools",
+    "@tanstack/react-router-devtools",
+    "@tanstack/react-router-ssr-query",
+    "@tanstack/router-plugin",
+    "@testing-library/dom",
+    "@testing-library/react",
+    "cmdk",
+    "embla-carousel-react",
+    "motion",
+    "nanoid",
+    "shadcn",
+    "tailwindcss",
+    "tw-animate-css",
+    "use-stick-to-bottom",
+    "web-vitals"
+  ],
   "typescript": {
     "config": ["tsconfig.json"]
   }
