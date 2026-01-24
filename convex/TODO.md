@@ -4,13 +4,14 @@ Currently supporting **text files only**. This document tracks future parser imp
 
 ## Current Status
 
-| File Type | Status | Notes |
-|-----------|--------|-------|
+| File Type                                                 | Status  | Notes                  |
+| --------------------------------------------------------- | ------- | ---------------------- |
 | Text files (.txt, .md, .json, .js, .ts, .xml, .yaml, .sh) | ✅ Done | Direct text extraction |
 
 ## Planned Parsers
 
 ### PDF Files
+
 - **Priority:** High
 - **Recommended approach:** Client-side parsing with [pdf.js](https://mozilla.github.io/pdf.js/)
 - **Why client-side?** PDFs can use hundreds of MB of memory and require a large pdfjs bundle. Browser already has the file, making it free and efficient.
@@ -25,14 +26,17 @@ async function extractPdfText(file: File): Promise<string> {
   const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise
   const pages = await Promise.all(
     Array.from({ length: pdf.numPages }, (_, i) =>
-      pdf.getPage(i + 1).then(page => page.getTextContent())
-    )
+      pdf.getPage(i + 1).then((page) => page.getTextContent()),
+    ),
   )
-  return pages.map(page => page.items.map(item => item.str).join(' ')).join('\n')
+  return pages
+    .map((page) => page.items.map((item) => item.str).join(' '))
+    .join('\n')
 }
 ```
 
 ### Images
+
 - **Priority:** Medium
 - **Recommended approach:** LLM-based description/transcription
 - **Docs:** https://docs.convex.dev/agents/rag#parsing-images
@@ -41,13 +45,14 @@ async function extractPdfText(file: File): Promise<string> {
 // Example: Use LLM to describe image
 const description = await thread.generateText({
   message: {
-    role: "user",
-    content: [{ type: "image", data: url, mimeType: blob.type }],
+    role: 'user',
+    content: [{ type: 'image', data: url, mimeType: blob.type }],
   },
 })
 ```
 
 ### Audio Files
+
 - **Priority:** Low
 - **Recommended approach:** Transcription via Whisper API or similar
 - **File types:** .mp3, .wav, .m4a, .ogg, .webm
@@ -56,13 +61,14 @@ const description = await thread.generateText({
 // Example: Transcribe with OpenAI Whisper
 const transcription = await openai.audio.transcriptions.create({
   file: audioFile,
-  model: "whisper-1",
+  model: 'whisper-1',
 })
 ```
 
 ### Video Files
+
 - **Priority:** Low
-- **Recommended approach:** 
+- **Recommended approach:**
   1. Extract audio track → transcribe
   2. Sample frames → describe with vision LLM
 - **File types:** .mp4, .webm, .mov
@@ -71,6 +77,7 @@ const transcription = await openai.audio.transcriptions.create({
 ### Office Documents
 
 #### Word Documents (.docx)
+
 - **Priority:** Medium
 - **Recommended approach:** Use [mammoth.js](https://github.com/mwilliamson/mammoth.js) for extraction
 - **Alternative:** LLM-based parsing (slower, more expensive)
@@ -83,6 +90,7 @@ const text = result.value
 ```
 
 #### Excel Spreadsheets (.xlsx)
+
 - **Priority:** Low
 - **Recommended approach:** Use [SheetJS](https://sheetjs.com/) for extraction
 - **Challenge:** Deciding how to represent tabular data as text
@@ -91,12 +99,13 @@ const text = result.value
 // Example with SheetJS
 import * as XLSX from 'xlsx'
 const workbook = XLSX.read(arrayBuffer)
-const text = workbook.SheetNames.map(name => 
-  XLSX.utils.sheet_to_csv(workbook.Sheets[name])
+const text = workbook.SheetNames.map((name) =>
+  XLSX.utils.sheet_to_csv(workbook.Sheets[name]),
 ).join('\n\n')
 ```
 
 #### PowerPoint (.pptx)
+
 - **Priority:** Low
 - **Recommended approach:** LLM-based parsing or specialized library
 - **Note:** Complex due to mixed content (text, images, charts)
@@ -104,11 +113,13 @@ const text = workbook.SheetNames.map(name =>
 ### Other Formats
 
 #### HTML/Web Pages
+
 - **Priority:** Low
 - **Approach:** Strip tags, extract main content
 - **Library:** [cheerio](https://cheerio.js.org/) or [jsdom](https://github.com/jsdom/jsdom)
 
 #### EPub (eBooks)
+
 - **Priority:** Low
 - **Library:** [epub.js](https://github.com/futurepress/epub.js)
 
@@ -140,6 +151,7 @@ const PARSERS: FileParser[] = [
 ```
 
 For parsers that need LLM or external APIs, consider:
+
 - Rate limiting
 - Cost tracking
 - Async processing with status updates
