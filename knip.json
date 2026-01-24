@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": ["src/router.tsx", "convex/**/*.ts"],
+  "project": ["src/**/*.{ts,tsx}", "convex/**/*.ts"],
+  "ignoreIssues": {
+    "src/components/ui/**": ["files", "exports", "types", "nsExports", "nsTypes"]
+  },
+  "typescript": {
+    "config": ["tsconfig.json"]
+  }
+}
+
