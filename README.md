@@ -9,17 +9,17 @@ A modern RAG-powered chat application built with React, Convex, and AI agents. U
 
 ## Tech Stack
 
-| Package | Description |
-|---------|-------------|
-| [Convex](https://convex.dev/) | Backend platform with real-time sync |
-| [@convex-dev/agent](https://github.com/get-convex/agent) | AI agent framework for Convex |
+| Package                                                     | Description                                     |
+| ----------------------------------------------------------- | ----------------------------------------------- |
+| [Convex](https://convex.dev/)                               | Backend platform with real-time sync            |
+| [@convex-dev/agent](https://github.com/get-convex/agent)    | AI agent framework for Convex                   |
 | [@convex-dev/rag](https://github.com/get-convex/convex-rag) | RAG (Retrieval-Augmented Generation) for Convex |
-| [TanStack Router](https://tanstack.com/router) | Type-safe routing for React |
-| [React](https://react.dev/) | UI library |
-| [Vite](https://vite.dev/) | Build tool and dev server |
-| [Tailwind CSS](https://tailwindcss.com/) | Utility-first CSS framework |
-| [shadcn/ui](https://ui.shadcn.com/) | Re-usable UI components |
-| [OpenRouter](https://openrouter.ai/) | AI model provider |
+| [TanStack Router](https://tanstack.com/router)              | Type-safe routing for React                     |
+| [React](https://react.dev/)                                 | UI library                                      |
+| [Vite](https://vite.dev/)                                   | Build tool and dev server                       |
+| [Tailwind CSS](https://tailwindcss.com/)                    | Utility-first CSS framework                     |
+| [shadcn/ui](https://ui.shadcn.com/)                         | Re-usable UI components                         |
+| [OpenRouter](https://openrouter.ai/)                        | AI model provider                               |
 
 ## Prerequisites
 
@@ -36,20 +36,20 @@ git clone https://github.com/Krister-Johansson/rag.git
 cd rag
 ```
 
-2. Install dependencies:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-3. Set up environment variables by creating a `.env.local` file:
+1. Set up environment variables by creating a `.env.local` file:
 
 ```bash
 # OpenRouter API key for AI models
 OPENROUTER_API_KEY=your_openrouter_api_key
 ```
 
-4. Set up Convex (this will prompt you to log in and create a project):
+1. Set up Convex (this will prompt you to log in and create a project):
 
 ```bash
 npx convex dev
@@ -75,18 +75,18 @@ The app will be available at [http://localhost:3000](http://localhost:3000).
 
 ## Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start the Vite dev server |
-| `npx convex dev` | Start the Convex dev server |
-| `npm run build` | Build for production |
-| `npm run preview` | Preview the production build |
-| `npm run typecheck` | Run TypeScript type checking |
-| `npm run lint` | Run ESLint |
-| `npm run format` | Check code formatting with Prettier |
-| `npm run format:write` | Format code with Prettier |
-| `npm run check` | Run all checks (typecheck, lint, format, test, build) |
-| `npm run fix` | Auto-fix linting and formatting issues |
+| Command                | Description                                           |
+| ---------------------- | ----------------------------------------------------- |
+| `npm run dev`          | Start the Vite dev server                             |
+| `npx convex dev`       | Start the Convex dev server                           |
+| `npm run build`        | Build for production                                  |
+| `npm run preview`      | Preview the production build                          |
+| `npm run typecheck`    | Run TypeScript type checking                          |
+| `npm run lint`         | Run ESLint                                            |
+| `npm run format`       | Check code formatting with Prettier                   |
+| `npm run format:write` | Format code with Prettier                             |
+| `npm run check`        | Run all checks (typecheck, lint, format, test, build) |
+| `npm run fix`          | Auto-fix linting and formatting issues                |
 
 ## Contributing
 
