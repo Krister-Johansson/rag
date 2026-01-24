@@ -3,7 +3,13 @@
   "entry": ["src/router.tsx", "convex/**/*.ts"],
   "project": ["src/**/*.{ts,tsx}", "convex/**/*.ts"],
   "ignoreIssues": {
-    "src/components/ui/**": ["files", "exports", "types", "nsExports", "nsTypes"]
+    "src/components/ui/**": [
+      "files",
+      "exports",
+      "types",
+      "nsExports",
+      "nsTypes"
+    ]
   },
   "ignoreDependencies": [
     "@base-ui/react",
@@ -28,4 +34,3 @@
     "config": ["tsconfig.json"]
   }
 }
-

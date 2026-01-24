@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import { devtools } from '@tanstack/devtools-vite'
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
@@ -18,6 +19,15 @@ const config = defineConfig({
     tanstackStart(),
     viteReact(),
   ],
+  test: {
+    passWithNoTests: true,
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      'src/components/ui/**',
+      'src/components/ai-elements/**',
+    ],
+  },
 })
 
 export default config
