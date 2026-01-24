@@ -1,0 +1,38 @@
+{
+  "version": "0.2",
+  "ignorePaths": [
+    "convex/_generated/**"
+  ],
+  "words": [
+    "Authy",
+    "Babbel",
+    "cmdk",
+    "envar",
+    "ESPP",
+    "financials",
+    "Finsbury",
+    "fontsource",
+    "Headspace",
+    "hotspot",
+    "jailbroken",
+    "krister",
+    "langchain",
+    "luxon",
+    "Millis",
+    "Müller",
+    "nums",
+    "OPENROUTER",
+    "Priya",
+    "Rebecca",
+    "shadcn",
+    "Sharma",
+    "Strandvägen",
+    "tablename",
+    "tanstack",
+    "textsplitters",
+    "timeago",
+    "vinxi",
+    "workpool",
+    "Yubi"
+  ]
+}

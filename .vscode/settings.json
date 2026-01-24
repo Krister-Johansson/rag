@@ -1,13 +1,5 @@
 {
-  "cSpell.words": [
-    "envar",
-    "luxon",
-    "Millis",
-    "OPENROUTER",
-    "tanstack",
-    "timeago",
-    "vinxi"
-  ],
+  "cSpell.configFile": ".vscode/cspell.json",
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   }

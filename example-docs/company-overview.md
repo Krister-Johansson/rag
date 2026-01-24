@@ -36,12 +36,15 @@ To empower businesses with intelligent automation that transforms how work gets 
 ## Products & Services
 
 ### AcmeFlow Platform
+
 Our flagship automation platform that helps enterprises streamline workflows, reduce manual tasks, and improve operational efficiency.
 
 ### AcmeConnect
+
 Integration middleware that connects legacy systems with modern cloud applications.
 
 ### AcmeInsights
+
 AI-powered analytics platform providing real-time business intelligence and predictive insights.
 
 ## Awards & Recognition
@@ -54,6 +57,7 @@ AI-powered analytics platform providing real-time business intelligence and pred
 ## Sustainability Commitment
 
 Acme Industries achieved carbon neutrality in 2023. We're committed to:
+
 - 100% renewable energy in all offices by 2025
 - Zero waste operations by 2026
 - Supporting employee volunteer programs (40 hours/year paid)
