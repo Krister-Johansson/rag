@@ -10,6 +10,8 @@ export default [
       'convex/_generated/**',
       '.output/**',
       '*.config.js',
+      'src/components/ai-elements/**',
+      'src/components/ui/**',
     ],
   },
   ...tanstackConfig,
