@@ -9,7 +9,11 @@ import {
   EmptyTitle,
 } from '@/components/ui/empty'
 
-export function TableFilesSearchEmptyState({ onClear }: { onClear: () => void }) {
+export function TableFilesSearchEmptyState({
+  onClear,
+}: {
+  onClear: () => void
+}) {
   return (
     <Empty>
       <EmptyHeader>

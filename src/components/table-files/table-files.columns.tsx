@@ -154,7 +154,7 @@ export const tableFilesColumns: Array<ColumnDef<TableFilesRow>> = [
       return (
         <div className={`flex items-center gap-2 ${config.color}`}>
           <Icon
-            className={`h-4 w-4 ${config.isLoading ? 'animate-spin' : ''}`}
+            className={`h-4 w-4 ${'isLoading' in config ? 'animate-spin' : ''}`}
           />
           <span className="text-sm">{config.label}</span>
         </div>

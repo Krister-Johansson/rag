@@ -7,10 +7,9 @@ import { ChatEmptyState } from './chat.empty-state'
 import { ChatPrompt } from './chat.prompt'
 import { ChatThread } from './chat.thread'
 import type { FormEvent } from 'react'
-import { useOpenRouterModels } from '@/components/ai-elements/model-selector'
+import type { OpenRouterModel } from '@/hooks/use-openrouter-models'
+import { useOpenRouterModels } from '@/hooks/use-openrouter-models'
 import { useChatSettings } from '@/hooks/use-chat-settings'
-
-type OpenRouterModels = ReturnType<typeof useOpenRouterModels>['models']
 
 export function Chat({ threadId }: { threadId?: string }) {
   const [input, setInput] = useState('')
@@ -90,7 +89,7 @@ function ChatNewController({
     model: string
     useRag: boolean
   }) => Promise<{ threadId: string; messageId: string }>
-  models: OpenRouterModels
+  models: Array<OpenRouterModel>
   modelsLoading: boolean
   modelSelectorOpen: boolean
   setModelSelectorOpen: (open: boolean) => void
@@ -175,7 +174,7 @@ function ChatThreadController({
     model: string
     useRag: boolean
   }) => Promise<{ messageId: string }>
-  models: OpenRouterModels
+  models: Array<OpenRouterModel>
   modelsLoading: boolean
   modelSelectorOpen: boolean
   setModelSelectorOpen: (open: boolean) => void

@@ -1,11 +1,15 @@
-import { DatabaseIcon } from 'lucide-react'
-import type { ComponentProps, FormEvent, KeyboardEvent } from 'react'
+import { DatabaseIcon, Loader2Icon } from 'lucide-react'
+import type { FormEvent, KeyboardEvent } from 'react'
+import type { OpenRouterModel } from '@/hooks/use-openrouter-models'
 import {
   ModelSelector,
   ModelSelectorContent,
-  ModelSelectorFilteredList,
+  ModelSelectorEmpty,
+  ModelSelectorGroup,
   ModelSelectorInput,
+  ModelSelectorItem,
   ModelSelectorList,
+  ModelSelectorLogo,
   ModelSelectorName,
   ModelSelectorTrigger,
 } from '@/components/ai-elements/model-selector'
@@ -18,10 +22,6 @@ import {
   PromptInputTextarea,
   PromptInputTools,
 } from '@/components/ai-elements/prompt-input'
-
-type OpenRouterModels = ComponentProps<
-  typeof ModelSelectorFilteredList
->['models']
 
 export function ChatPrompt({
   input,
@@ -44,7 +44,7 @@ export function ChatPrompt({
   toggleRag: () => void
   selectedModel: string
   setSelectedModel: (value: string) => void
-  models: OpenRouterModels
+  models: Array<OpenRouterModel>
   modelsLoading: boolean
   modelSelectorOpen: boolean
   setModelSelectorOpen: (open: boolean) => void
@@ -52,7 +52,10 @@ export function ChatPrompt({
 }) {
   return (
     <div className="shrink-0 border-t p-4">
-      <PromptInput onSubmit={onSubmit} className="mx-auto max-w-3xl">
+      <PromptInput
+        onSubmit={(_message, event) => onSubmit(event)}
+        className="mx-auto max-w-3xl"
+      >
         <PromptInputBody>
           <PromptInputTextarea
             value={input}
@@ -72,28 +75,50 @@ export function ChatPrompt({
         </PromptInputBody>
         <PromptInputFooter>
           <PromptInputTools>
-            <PromptInputButton active={useRag} onClick={toggleRag}>
+            <PromptInputButton
+              variant={useRag ? 'secondary' : 'ghost'}
+              onClick={toggleRag}
+            >
               <DatabaseIcon className="size-4" />
               <span>RAG</span>
             </PromptInputButton>
             <ModelSelector
-              value={selectedModel}
-              onValueChange={setSelectedModel}
               open={modelSelectorOpen}
               onOpenChange={setModelSelectorOpen}
             >
-              <ModelSelectorTrigger>
-                <ModelSelectorName>
+              <ModelSelectorTrigger asChild>
+                <PromptInputButton size="xs">
                   {selectedModel.split('/').pop() || 'Select model'}
-                </ModelSelectorName>
+                </PromptInputButton>
               </ModelSelectorTrigger>
               <ModelSelectorContent>
                 <ModelSelectorInput placeholder="Search models..." />
                 <ModelSelectorList>
-                  <ModelSelectorFilteredList
-                    models={models}
-                    isLoading={modelsLoading}
-                  />
+                  {modelsLoading ? (
+                    <div className="flex items-center justify-center py-6">
+                      <Loader2Icon className="size-4 animate-spin text-muted-foreground" />
+                    </div>
+                  ) : (
+                    <ModelSelectorGroup>
+                      <ModelSelectorEmpty>No models found.</ModelSelectorEmpty>
+                      {models.map((model) => {
+                        const provider = model.id.split('/')[0] || ''
+                        return (
+                          <ModelSelectorItem
+                            key={model.id}
+                            value={model.id}
+                            onSelect={() => {
+                              setSelectedModel(model.id)
+                              setModelSelectorOpen(false)
+                            }}
+                          >
+                            <ModelSelectorLogo provider={provider} />
+                            <ModelSelectorName>{model.name}</ModelSelectorName>
+                          </ModelSelectorItem>
+                        )
+                      })}
+                    </ModelSelectorGroup>
+                  )}
                 </ModelSelectorList>
               </ModelSelectorContent>
             </ModelSelector>

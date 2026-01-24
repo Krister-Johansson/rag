@@ -1,141 +1,100 @@
 'use client'
 
-import { ChevronDownIcon } from 'lucide-react'
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-} from 'react'
-import type { HTMLAttributes, ReactNode, RefObject } from 'react'
-import { Button } from '@/components/ui/button'
-import { ScrollArea } from '@/components/ui/scroll-area'
+import { ArrowDownIcon } from 'lucide-react'
+import { useCallback } from 'react'
+import { StickToBottom, useStickToBottomContext } from 'use-stick-to-bottom'
+import type { ComponentProps } from 'react'
 import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 
-interface ConversationContextValue {
-  scrollRef: RefObject<HTMLDivElement | null>
-  isAtBottom: boolean
-  scrollToBottom: () => void
-}
+export type ConversationProps = ComponentProps<typeof StickToBottom>
 
-const ConversationContext = createContext<ConversationContextValue | null>(null)
+export const Conversation = ({ className, ...props }: ConversationProps) => (
+  <StickToBottom
+    className={cn('relative flex-1 overflow-y-hidden', className)}
+    initial="smooth"
+    resize="smooth"
+    role="log"
+    {...props}
+  />
+)
 
-function useConversation() {
-  const context = useContext(ConversationContext)
-  if (!context) {
-    throw new Error('useConversation must be used within a Conversation')
-  }
-  return context
-}
+export type ConversationContentProps = ComponentProps<
+  typeof StickToBottom.Content
+>
 
-interface ConversationProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode
-}
-
-function Conversation({ className, children, ...props }: ConversationProps) {
-  const scrollRef = useRef<HTMLDivElement>(null)
-  const [isAtBottom, setIsAtBottom] = useState(true)
-
-  const scrollToBottom = useCallback(() => {
-    if (scrollRef.current) {
-      scrollRef.current.scrollTop = scrollRef.current.scrollHeight
-    }
-  }, [])
-
-  useEffect(() => {
-    const el = scrollRef.current
-    if (!el) return
-
-    const update = () => {
-      // within 24px counts as "at bottom" (accounts for padding)
-      const distanceFromBottom =
-        el.scrollHeight - el.scrollTop - el.clientHeight
-      setIsAtBottom(distanceFromBottom <= 24)
-    }
-
-    update()
-    el.addEventListener('scroll', update, { passive: true })
-    return () => {
-      el.removeEventListener('scroll', update)
-    }
-  }, [])
-
-  return (
-    <ConversationContext.Provider
-      value={{ scrollRef, isAtBottom, scrollToBottom }}
-    >
-      <div
-        className={cn(
-          'relative flex min-h-0 flex-1 flex-col overflow-hidden',
-          className,
-        )}
-        {...props}
-      >
-        {children}
-      </div>
-    </ConversationContext.Provider>
-  )
-}
-
-interface ConversationContentProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode
-}
-
-function ConversationContent({
+export const ConversationContent = ({
   className,
+  ...props
+}: ConversationContentProps) => (
+  <StickToBottom.Content
+    className={cn('flex flex-col gap-8 p-4', className)}
+    {...props}
+  />
+)
+
+export type ConversationEmptyStateProps = ComponentProps<'div'> & {
+  title?: string
+  description?: string
+  icon?: React.ReactNode
+}
+
+export const ConversationEmptyState = ({
+  className,
+  title = 'No messages yet',
+  description = 'Start a conversation to see messages here',
+  icon,
   children,
   ...props
-}: ConversationContentProps) {
-  const { scrollRef } = useConversation()
-  const endRef = useRef<HTMLDivElement>(null)
+}: ConversationEmptyStateProps) => (
+  <div
+    className={cn(
+      'flex size-full flex-col items-center justify-center gap-3 p-8 text-center',
+      className,
+    )}
+    {...props}
+  >
+    {children ?? (
+      <>
+        {icon && <div className="text-muted-foreground">{icon}</div>}
+        <div className="space-y-1">
+          <h3 className="font-medium text-sm">{title}</h3>
+          {description && (
+            <p className="text-muted-foreground text-sm">{description}</p>
+          )}
+        </div>
+      </>
+    )}
+  </div>
+)
 
-  // Auto-scroll to bottom when new content is added
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }, [children])
+export type ConversationScrollButtonProps = ComponentProps<typeof Button>
 
-  return (
-    <ScrollArea className="min-h-0 flex-1">
-      <div
-        ref={scrollRef}
-        className={cn('flex flex-col gap-4 p-4 pb-8', className)}
-        {...props}
-      >
-        {children}
-        <div ref={endRef} />
-      </div>
-    </ScrollArea>
-  )
-}
-
-function ConversationScrollButton({
+export const ConversationScrollButton = ({
   className,
   ...props
-}: HTMLAttributes<HTMLButtonElement>) {
-  const { isAtBottom, scrollToBottom } = useConversation()
+}: ConversationScrollButtonProps) => {
+  const { isAtBottom, scrollToBottom } = useStickToBottomContext()
 
-  if (isAtBottom) return null
+  const handleScrollToBottom = useCallback(() => {
+    scrollToBottom()
+  }, [scrollToBottom])
 
   return (
-    <Button
-      variant="outline"
-      size="icon"
-      className={cn(
-        'absolute bottom-20 left-1/2 -translate-x-1/2 rounded-full shadow-lg',
-        className,
-      )}
-      onClick={scrollToBottom}
-      {...props}
-    >
-      <ChevronDownIcon className="size-4" />
-    </Button>
+    !isAtBottom && (
+      <Button
+        className={cn(
+          'absolute bottom-4 left-[50%] translate-x-[-50%] rounded-full dark:bg-background dark:hover:bg-muted',
+          className,
+        )}
+        onClick={handleScrollToBottom}
+        size="icon"
+        type="button"
+        variant="outline"
+        {...props}
+      >
+        <ArrowDownIcon className="size-4" />
+      </Button>
+    )
   )
-}
-
-export {
-  Conversation,
-  ConversationContent,
-  ConversationScrollButton,
 }

@@ -22,7 +22,7 @@ export function ChatSourcesWithLinks({
   )
 
   return (
-    <Sources defaultOpen={false}>
+    <Sources>
       <SourcesTrigger count={sources.length} />
       <SourcesContent>
         {sources.map((source) => {

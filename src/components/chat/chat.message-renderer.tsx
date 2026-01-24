@@ -53,7 +53,7 @@ export function ChatMessageRenderer({
     return (
       <Message from="user">
         <MessageContent>
-          <MessageResponse variant="user">{message.text}</MessageResponse>
+          <MessageResponse>{message.text}</MessageResponse>
         </MessageContent>
       </Message>
     )
@@ -148,9 +148,7 @@ export function ChatMessageRenderer({
             {reasoningParts
               .map((part) => getReasoningText(part))
               .filter((text) => text.length > 0)
-              .map((text, i) => (
-                <span key={i}>{text}</span>
-              ))}
+              .join('\n\n')}
           </ReasoningContent>
         </Reasoning>
       )}
@@ -182,7 +180,7 @@ export function ChatMessageRenderer({
 export function ChatStreamingLoaderRow() {
   return (
     <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
-      <Loader size="sm" />
+      <Loader size={16} />
       <span>Generating response...</span>
     </div>
   )

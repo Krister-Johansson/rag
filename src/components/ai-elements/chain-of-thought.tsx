@@ -1,167 +1,227 @@
 'use client'
 
-import { ChevronUpIcon, SettingsIcon } from 'lucide-react'
-import { Collapsible as CollapsiblePrimitive } from 'radix-ui'
-import { useState } from 'react'
-import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
+import { useControllableState } from '@radix-ui/react-use-controllable-state'
+import { BrainIcon, ChevronDownIcon, DotIcon } from 'lucide-react'
+import { createContext, memo, useContext, useMemo } from 'react'
 import type { LucideIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import type { ComponentProps, ReactNode } from 'react'
 import { Badge } from '@/components/ui/badge'
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from '@/components/ui/collapsible'
+import { cn } from '@/lib/utils'
 
-interface ChainOfThoughtProps extends HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtContextValue {
+  isOpen: boolean
+  setIsOpen: (open: boolean) => void
+}
+
+const ChainOfThoughtContext = createContext<ChainOfThoughtContextValue | null>(
+  null,
+)
+
+const useChainOfThought = () => {
+  const context = useContext(ChainOfThoughtContext)
+  if (!context) {
+    throw new Error(
+      'ChainOfThought components must be used within ChainOfThought',
+    )
+  }
+  return context
+}
+
+export type ChainOfThoughtProps = ComponentProps<'div'> & {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  children: ReactNode
 }
 
-function ChainOfThought({
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  className,
-  children,
-  ...props
-}: ChainOfThoughtProps) {
-  const [isOpen, setIsOpen] = useState(defaultOpen)
-  const actualOpen = open ?? isOpen
+export const ChainOfThought = memo(
+  ({
+    className,
+    open,
+    defaultOpen = false,
+    onOpenChange,
+    children,
+    ...props
+  }: ChainOfThoughtProps) => {
+    const [isOpen, setIsOpen] = useControllableState({
+      prop: open,
+      defaultProp: defaultOpen,
+      onChange: onOpenChange,
+    })
 
-  return (
-    <CollapsiblePrimitive.Root
-      open={actualOpen}
-      onOpenChange={(value) => {
-        setIsOpen(value)
-        onOpenChange?.(value)
-      }}
-      className={cn('', className)}
-      {...props}
-    >
-      {children}
-    </CollapsiblePrimitive.Root>
-  )
-}
+    const chainOfThoughtContext = useMemo(
+      () => ({ isOpen, setIsOpen }),
+      [isOpen, setIsOpen],
+    )
 
-interface ChainOfThoughtHeaderProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  children?: ReactNode
-}
-
-function ChainOfThoughtHeader({
-  className,
-  children,
-  ...props
-}: ChainOfThoughtHeaderProps) {
-  return (
-    <CollapsiblePrimitive.Trigger
-      className={cn(
-        'flex w-full items-center justify-between text-sm font-medium text-foreground hover:text-foreground/80 transition-colors',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex items-center gap-2">
-        <SettingsIcon className="size-4" />
-        <span>{children || 'Chain of Thought'}</span>
-      </div>
-      <ChevronUpIcon className="size-4 transition-transform duration-200 in-data-[state=closed]:rotate-180" />
-    </CollapsiblePrimitive.Trigger>
-  )
-}
-
-interface ChainOfThoughtContentProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode
-}
-
-function ChainOfThoughtContent({
-  className,
-  children,
-  ...props
-}: ChainOfThoughtContentProps) {
-  return (
-    <CollapsiblePrimitive.Content
-      className={cn(
-        'overflow-hidden data-[state=closed]:animate-collapse-up data-[state=open]:animate-collapse-down',
-        className,
-      )}
-      {...props}
-    >
-      <div className="flex flex-col gap-3 pt-3">{children}</div>
-    </CollapsiblePrimitive.Content>
-  )
-}
-
-interface ChainOfThoughtStepProps extends HTMLAttributes<HTMLDivElement> {
-  icon?: LucideIcon
-  label: string
-  status?: 'complete' | 'active' | 'pending'
-  children?: ReactNode
-}
-
-function ChainOfThoughtStep({
-  icon: Icon,
-  label,
-  status = 'complete',
-  className,
-  children,
-  ...props
-}: ChainOfThoughtStepProps) {
-  return (
-    <div className={cn('flex flex-col gap-2', className)} {...props}>
-      <div className="flex items-start gap-2">
-        <div className="flex size-5 shrink-0 items-center justify-center text-muted-foreground">
-          {Icon ? (
-            <Icon className="size-4" />
-          ) : (
-            <span className="text-lg leading-none">•</span>
-          )}
+    return (
+      <ChainOfThoughtContext.Provider value={chainOfThoughtContext}>
+        <div
+          className={cn('not-prose max-w-prose space-y-4', className)}
+          {...props}
+        >
+          {children}
         </div>
-        <span className="text-sm text-foreground">{label}</span>
+      </ChainOfThoughtContext.Provider>
+    )
+  },
+)
+
+export type ChainOfThoughtHeaderProps = ComponentProps<
+  typeof CollapsibleTrigger
+>
+
+export const ChainOfThoughtHeader = memo(
+  ({ className, children, ...props }: ChainOfThoughtHeaderProps) => {
+    const { isOpen, setIsOpen } = useChainOfThought()
+
+    return (
+      <Collapsible onOpenChange={setIsOpen} open={isOpen}>
+        <CollapsibleTrigger
+          className={cn(
+            'flex w-full items-center gap-2 text-muted-foreground text-sm transition-colors hover:text-foreground',
+            className,
+          )}
+          {...props}
+        >
+          <BrainIcon className="size-4" />
+          <span className="flex-1 text-left">
+            {children ?? 'Chain of Thought'}
+          </span>
+          <ChevronDownIcon
+            className={cn(
+              'size-4 transition-transform',
+              isOpen ? 'rotate-180' : 'rotate-0',
+            )}
+          />
+        </CollapsibleTrigger>
+      </Collapsible>
+    )
+  },
+)
+
+export type ChainOfThoughtStepProps = ComponentProps<'div'> & {
+  icon?: LucideIcon
+  label: ReactNode
+  description?: ReactNode
+  status?: 'complete' | 'active' | 'pending'
+}
+
+export const ChainOfThoughtStep = memo(
+  ({
+    className,
+    icon: Icon = DotIcon,
+    label,
+    description,
+    status = 'complete',
+    children,
+    ...props
+  }: ChainOfThoughtStepProps) => {
+    const statusStyles = {
+      complete: 'text-muted-foreground',
+      active: 'text-foreground',
+      pending: 'text-muted-foreground/50',
+    }
+
+    return (
+      <div
+        className={cn(
+          'flex gap-2 text-sm',
+          statusStyles[status],
+          'fade-in-0 slide-in-from-top-2 animate-in',
+          className,
+        )}
+        {...props}
+      >
+        <div className="relative mt-0.5">
+          <Icon className="size-4" />
+          <div className="absolute top-7 bottom-0 left-1/2 -mx-px w-px bg-border" />
+        </div>
+        <div className="flex-1 space-y-2 overflow-hidden">
+          <div>{label}</div>
+          {description && (
+            <div className="text-muted-foreground text-xs">{description}</div>
+          )}
+          {children}
+        </div>
       </div>
-      {children && <div className="ml-7">{children}</div>}
-    </div>
-  )
-}
+    )
+  },
+)
 
-interface ChainOfThoughtSearchResultsProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode
-}
+export type ChainOfThoughtSearchResultsProps = ComponentProps<'div'>
 
-function ChainOfThoughtSearchResults({
-  className,
-  children,
-  ...props
-}: ChainOfThoughtSearchResultsProps) {
-  return (
-    <div className={cn('flex flex-wrap gap-1', className)} {...props}>
-      {children}
-    </div>
-  )
-}
+export const ChainOfThoughtSearchResults = memo(
+  ({ className, ...props }: ChainOfThoughtSearchResultsProps) => (
+    <div
+      className={cn('flex flex-wrap items-center gap-2', className)}
+      {...props}
+    />
+  ),
+)
 
-interface ChainOfThoughtSearchResultProps extends HTMLAttributes<HTMLDivElement> {
-  children: ReactNode
-}
+export type ChainOfThoughtSearchResultProps = ComponentProps<typeof Badge>
 
-function ChainOfThoughtSearchResult({
-  className,
-  children,
-  ...props
-}: ChainOfThoughtSearchResultProps) {
-  return (
+export const ChainOfThoughtSearchResult = memo(
+  ({ className, children, ...props }: ChainOfThoughtSearchResultProps) => (
     <Badge
+      className={cn('gap-1 px-2 py-0.5 font-normal text-xs', className)}
       variant="secondary"
-      className={cn('rounded-full text-xs font-normal', className)}
       {...props}
     >
       {children}
     </Badge>
-  )
+  ),
+)
+
+export type ChainOfThoughtContentProps = ComponentProps<
+  typeof CollapsibleContent
+>
+
+export const ChainOfThoughtContent = memo(
+  ({ className, children, ...props }: ChainOfThoughtContentProps) => {
+    const { isOpen } = useChainOfThought()
+
+    return (
+      <Collapsible open={isOpen}>
+        <CollapsibleContent
+          className={cn(
+            'mt-2 space-y-3',
+            'data-[state=closed]:fade-out-0 data-[state=closed]:slide-out-to-top-2 data-[state=open]:slide-in-from-top-2 text-popover-foreground outline-none data-[state=closed]:animate-out data-[state=open]:animate-in',
+            className,
+          )}
+          {...props}
+        >
+          {children}
+        </CollapsibleContent>
+      </Collapsible>
+    )
+  },
+)
+
+export type ChainOfThoughtImageProps = ComponentProps<'div'> & {
+  caption?: string
 }
 
-export {
-  ChainOfThought,
-  ChainOfThoughtContent,
-  ChainOfThoughtHeader,
-  ChainOfThoughtSearchResult,
-  ChainOfThoughtSearchResults,
-  ChainOfThoughtStep,
-}
+export const ChainOfThoughtImage = memo(
+  ({ className, children, caption, ...props }: ChainOfThoughtImageProps) => (
+    <div className={cn('mt-2 space-y-2', className)} {...props}>
+      <div className="relative flex max-h-[22rem] items-center justify-center overflow-hidden rounded-lg bg-muted p-3">
+        {children}
+      </div>
+      {caption && <p className="text-muted-foreground text-xs">{caption}</p>}
+    </div>
+  ),
+)
+
+ChainOfThought.displayName = 'ChainOfThought'
+ChainOfThoughtHeader.displayName = 'ChainOfThoughtHeader'
+ChainOfThoughtStep.displayName = 'ChainOfThoughtStep'
+ChainOfThoughtSearchResults.displayName = 'ChainOfThoughtSearchResults'
+ChainOfThoughtSearchResult.displayName = 'ChainOfThoughtSearchResult'
+ChainOfThoughtContent.displayName = 'ChainOfThoughtContent'
+ChainOfThoughtImage.displayName = 'ChainOfThoughtImage'

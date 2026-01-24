@@ -17,7 +17,9 @@ export function TableFilesEmptyState() {
           <FileTextIcon />
         </EmptyMedia>
         <EmptyTitle>No files uploaded</EmptyTitle>
-        <EmptyDescription>Upload files to build your knowledge base</EmptyDescription>
+        <EmptyDescription>
+          Upload files to build your knowledge base
+        </EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
         <ButtonUpload />
