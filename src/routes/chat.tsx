@@ -4,11 +4,21 @@ import {
   useMatch,
   useNavigate,
 } from '@tanstack/react-router'
-import { DatabaseIcon } from 'lucide-react'
-import * as React from 'react'
 import { useMutation } from 'convex/react'
+import { DatabaseIcon } from 'lucide-react'
+import { useState } from 'react'
 import { api } from '../../convex/_generated/api'
+import type { FormEvent } from 'react'
+import { useChatSettings } from '@/hooks/use-chat-settings'
 import { Button } from '@/components/ui/button'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import {
   PromptInput,
   PromptInputBody,
@@ -28,7 +38,6 @@ import {
   ModelSelectorTrigger,
   useOpenRouterModels,
 } from '@/components/ai-elements/model-selector'
-import { useChatSettings } from '@/hooks/use-chat-settings'
 
 export const Route = createFileRoute('/chat')({ component: ChatLayout })
 
@@ -48,9 +57,9 @@ function ChatLayout() {
 
 function ChatPage() {
   const navigate = useNavigate()
-  const [input, setInput] = React.useState('')
-  const [isLoading, setIsLoading] = React.useState(false)
-  const [modelSelectorOpen, setModelSelectorOpen] = React.useState(false)
+  const [input, setInput] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [modelSelectorOpen, setModelSelectorOpen] = useState(false)
 
   // Use persisted chat settings
   const {
@@ -66,7 +75,7 @@ function ChatPage() {
   // Send message mutation - creates thread and redirects
   const sendMessage = useMutation(api.chat.sendMessage)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!input.trim() || isLoading) return
 
@@ -171,14 +180,19 @@ function EmptyState({
   ]
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center p-6 text-center">
-      <div className="max-w-md">
-        <h2 className="text-xl font-medium">Start a conversation</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Ask questions about your documents and the AI will answer based on
-          your ingested content.
-        </p>
-        <div className="mt-6 flex flex-wrap justify-center gap-2">
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <DatabaseIcon />
+        </EmptyMedia>
+        <EmptyTitle>Start a conversation</EmptyTitle>
+        <EmptyDescription>
+          Ask questions about your documents and the AI will answer based on your
+          ingested content.
+        </EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
+        <div className="flex flex-wrap justify-center gap-2">
           {suggestions.map((suggestion) => (
             <Button
               key={suggestion}
@@ -191,7 +205,7 @@ function EmptyState({
             </Button>
           ))}
         </div>
-      </div>
-    </div>
+      </EmptyContent>
+    </Empty>
   )
 }

@@ -1,9 +1,9 @@
 'use client'
 
-import * as React from 'react'
+import type { ImgHTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
-interface ImageProps extends React.ImgHTMLAttributes<HTMLImageElement> {
+interface ImageProps extends ImgHTMLAttributes<HTMLImageElement> {
   base64?: string
   mediaType?: string
   uint8Array?: Uint8Array

@@ -16,12 +16,21 @@ import { DateTime } from 'luxon'
 import type { ColumnDef, ColumnFiltersState } from '@tanstack/react-table'
 import type { FileStatus } from '@/lib/constants'
 import { FILE_STATUS_CONFIG, getTagClasses } from '@/lib/constants'
+import { formatFileSize } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { ButtonUpload } from '@/components/button-upload'
 import { FileActions } from '@/components/file-actions'
 import { DataTable } from '@/components/ui/data-table'
 import { TimeAgo } from '@/components/time-ago'
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from '@/components/ui/empty'
 import {
   Tooltip,
   TooltipContent,
@@ -63,12 +72,6 @@ type FileData = {
   downloadUrl: string | null
   mimeType: string
   size: number
-}
-
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return bytes + ' B'
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
 }
 
 const columns: Array<ColumnDef<FileData>> = [
@@ -299,16 +302,18 @@ function TableSkeleton() {
 // Empty state component
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center py-12 text-center">
-      <FileTextIcon className="h-12 w-12 text-muted-foreground/50" />
-      <h3 className="mt-4 text-lg font-medium">No files uploaded</h3>
-      <p className="mt-1 text-sm text-muted-foreground">
-        Upload files to build your knowledge base
-      </p>
-      <div className="mt-6">
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <FileTextIcon />
+        </EmptyMedia>
+        <EmptyTitle>No files uploaded</EmptyTitle>
+        <EmptyDescription>Upload files to build your knowledge base</EmptyDescription>
+      </EmptyHeader>
+      <EmptyContent>
         <ButtonUpload />
-      </div>
-    </div>
+      </EmptyContent>
+    </Empty>
   )
 }
 
@@ -356,16 +361,20 @@ function SearchResults({
   }, [files])
   if (results.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center py-12 text-center">
-        <Search className="h-12 w-12 text-muted-foreground/50" />
-        <h3 className="mt-4 text-lg font-medium">No results found</h3>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Try a different search term
-        </p>
-        <Button variant="outline" className="mt-4" onClick={onClear}>
-          Clear search
-        </Button>
-      </div>
+      <Empty>
+        <EmptyHeader>
+          <EmptyMedia variant="icon">
+            <Search />
+          </EmptyMedia>
+          <EmptyTitle>No results found</EmptyTitle>
+          <EmptyDescription>Try a different search term</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={onClear}>
+            Clear search
+          </Button>
+        </EmptyContent>
+      </Empty>
     )
   }
 

@@ -1,5 +1,13 @@
 {
-  "cSpell.words": ["envar", "luxon", "OPENROUTER", "timeago"],
+  "cSpell.words": [
+    "envar",
+    "luxon",
+    "Millis",
+    "OPENROUTER",
+    "tanstack",
+    "timeago",
+    "vinxi"
+  ],
   "editor.codeActionsOnSave": {
     "source.fixAll.eslint": "explicit"
   }

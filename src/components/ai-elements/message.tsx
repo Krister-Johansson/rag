@@ -1,18 +1,18 @@
 'use client'
 
-import * as React from 'react'
 import Markdown from 'react-markdown'
-import { cn } from '@/lib/utils'
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import { Button } from '@/components/ui/button'
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
 } from '@/components/ui/tooltip'
+import { cn } from '@/lib/utils'
 
-interface MessageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface MessageProps extends HTMLAttributes<HTMLDivElement> {
   from: 'user' | 'assistant'
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function Message({ from, className, children, ...props }: MessageProps) {
@@ -37,8 +37,8 @@ function Message({ from, className, children, ...props }: MessageProps) {
   )
 }
 
-interface MessageContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface MessageContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function MessageContent({
@@ -53,8 +53,8 @@ function MessageContent({
   )
 }
 
-interface MessageResponseProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface MessageResponseProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
   variant?: 'user' | 'assistant'
 }
 
@@ -128,8 +128,8 @@ function MessageResponse({
   )
 }
 
-interface MessageActionsProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface MessageActionsProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function MessageActions({
@@ -144,9 +144,9 @@ function MessageActions({
   )
 }
 
-interface MessageActionProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface MessageActionProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   label: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function MessageAction({
@@ -179,8 +179,8 @@ function MessageAction({
 
 export {
   Message,
+  MessageAction,
+  MessageActions,
   MessageContent,
   MessageResponse,
-  MessageActions,
-  MessageAction,
 }

@@ -1,16 +1,22 @@
 'use client'
 
-import * as React from 'react'
 import { ChevronDownIcon, DownloadIcon, FileTextIcon } from 'lucide-react'
 import { Collapsible as CollapsiblePrimitive } from 'radix-ui'
-import { cn } from '@/lib/utils'
+import { useState } from 'react'
+import type {
+  AnchorHTMLAttributes,
+  ButtonHTMLAttributes,
+  HTMLAttributes,
+  ReactNode,
+} from 'react'
 import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
-interface SourcesProps extends React.HTMLAttributes<HTMLDivElement> {
+interface SourcesProps extends HTMLAttributes<HTMLDivElement> {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function Sources({
@@ -21,7 +27,7 @@ function Sources({
   children,
   ...props
 }: SourcesProps) {
-  const [isOpen, setIsOpen] = React.useState(defaultOpen)
+  const [isOpen, setIsOpen] = useState(defaultOpen)
   const actualOpen = open ?? isOpen
 
   return (
@@ -39,7 +45,7 @@ function Sources({
   )
 }
 
-interface SourcesTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface SourcesTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   count?: number
 }
 
@@ -61,8 +67,8 @@ function SourcesTrigger({ count, className, ...props }: SourcesTriggerProps) {
   )
 }
 
-interface SourcesContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface SourcesContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function SourcesContent({
@@ -86,8 +92,8 @@ function SourcesContent({
 type SourceProps = {
   title: string
 } & (
-  | ({ href: string } & React.AnchorHTMLAttributes<HTMLAnchorElement>)
-  | ({ href?: undefined } & React.HTMLAttributes<HTMLDivElement>)
+  | ({ href: string } & AnchorHTMLAttributes<HTMLAnchorElement>)
+  | ({ href?: undefined } & HTMLAttributes<HTMLDivElement>)
 )
 
 function Source(props: SourceProps) {
@@ -125,4 +131,4 @@ function Source(props: SourceProps) {
   )
 }
 
-export { Sources, SourcesTrigger, SourcesContent, Source }
+export { Source, Sources, SourcesContent, SourcesTrigger }

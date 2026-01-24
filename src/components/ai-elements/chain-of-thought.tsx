@@ -1,17 +1,18 @@
 'use client'
 
-import * as React from 'react'
 import { ChevronUpIcon, SettingsIcon } from 'lucide-react'
 import { Collapsible as CollapsiblePrimitive } from 'radix-ui'
+import { useState } from 'react'
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import type { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Badge } from '@/components/ui/badge'
 
-interface ChainOfThoughtProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtProps extends HTMLAttributes<HTMLDivElement> {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ChainOfThought({
@@ -22,7 +23,7 @@ function ChainOfThought({
   children,
   ...props
 }: ChainOfThoughtProps) {
-  const [isOpen, setIsOpen] = React.useState(defaultOpen)
+  const [isOpen, setIsOpen] = useState(defaultOpen)
   const actualOpen = open ?? isOpen
 
   return (
@@ -40,8 +41,8 @@ function ChainOfThought({
   )
 }
 
-interface ChainOfThoughtHeaderProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children?: React.ReactNode
+interface ChainOfThoughtHeaderProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children?: ReactNode
 }
 
 function ChainOfThoughtHeader({
@@ -66,8 +67,8 @@ function ChainOfThoughtHeader({
   )
 }
 
-interface ChainOfThoughtContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ChainOfThoughtContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ChainOfThoughtContent({
@@ -88,11 +89,11 @@ function ChainOfThoughtContent({
   )
 }
 
-interface ChainOfThoughtStepProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtStepProps extends HTMLAttributes<HTMLDivElement> {
   icon?: LucideIcon
   label: string
   status?: 'complete' | 'active' | 'pending'
-  children?: React.ReactNode
+  children?: ReactNode
 }
 
 function ChainOfThoughtStep({
@@ -120,8 +121,8 @@ function ChainOfThoughtStep({
   )
 }
 
-interface ChainOfThoughtSearchResultsProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ChainOfThoughtSearchResultsProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ChainOfThoughtSearchResults({
@@ -136,8 +137,8 @@ function ChainOfThoughtSearchResults({
   )
 }
 
-interface ChainOfThoughtSearchResultProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ChainOfThoughtSearchResultProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ChainOfThoughtSearchResult({
@@ -156,9 +157,9 @@ function ChainOfThoughtSearchResult({
   )
 }
 
-interface ChainOfThoughtImageProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ChainOfThoughtImageProps extends HTMLAttributes<HTMLDivElement> {
   caption?: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ChainOfThoughtImage({
@@ -179,10 +180,10 @@ function ChainOfThoughtImage({
 
 export {
   ChainOfThought,
-  ChainOfThoughtHeader,
   ChainOfThoughtContent,
-  ChainOfThoughtStep,
-  ChainOfThoughtSearchResults,
-  ChainOfThoughtSearchResult,
+  ChainOfThoughtHeader,
   ChainOfThoughtImage,
+  ChainOfThoughtSearchResult,
+  ChainOfThoughtSearchResults,
+  ChainOfThoughtStep,
 }

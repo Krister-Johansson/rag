@@ -1,9 +1,9 @@
 'use client'
 
-import * as React from 'react'
+import type { HTMLAttributes } from 'react'
 import { cn } from '@/lib/utils'
 
-interface LoaderProps extends React.HTMLAttributes<HTMLDivElement> {
+interface LoaderProps extends HTMLAttributes<HTMLDivElement> {
   size?: 'sm' | 'md' | 'lg'
 }
 

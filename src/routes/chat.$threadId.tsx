@@ -2,8 +2,9 @@ import { useSmoothText, useUIMessages } from '@convex-dev/agent/react'
 import { createFileRoute } from '@tanstack/react-router'
 import { useMutation, useQuery } from 'convex/react'
 import { CopyIcon, DatabaseIcon, RefreshCwIcon, SearchIcon } from 'lucide-react'
-import * as React from 'react'
+import { Fragment, useState } from 'react'
 import { api } from '../../convex/_generated/api'
+import type { FormEvent } from 'react'
 import type { UIMessage } from '@convex-dev/agent/react'
 import {
   ChainOfThought,
@@ -64,8 +65,8 @@ export const Route = createFileRoute('/chat/$threadId')({
 
 function ChatThreadPage() {
   const { threadId } = Route.useParams()
-  const [input, setInput] = React.useState('')
-  const [modelSelectorOpen, setModelSelectorOpen] = React.useState(false)
+  const [input, setInput] = useState('')
+  const [modelSelectorOpen, setModelSelectorOpen] = useState(false)
 
   // Use persisted chat settings
   const {
@@ -93,7 +94,7 @@ function ChatThreadPage() {
   const sendMessageMutation = useMutation(api.chat.sendMessage)
   const regenerateMutation = useMutation(api.chat.regenerateResponse)
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (!input.trim()) return
 
@@ -146,7 +147,7 @@ function ChatThreadPage() {
                 !message.text.trim()
 
               return (
-                <React.Fragment key={message.key}>
+                <Fragment key={message.key}>
                   {/* Show loading indicator before streaming message with no content yet */}
                   {isWaitingForResponse && (
                     <div className="flex items-center gap-2 py-4 text-sm text-muted-foreground">
@@ -163,7 +164,7 @@ function ChatThreadPage() {
                       isRegenerating={isStreaming}
                     />
                   )}
-                </React.Fragment>
+                </Fragment>
               )
             })}
           </ConversationContent>

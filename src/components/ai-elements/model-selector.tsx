@@ -3,10 +3,23 @@
 import Fuse from 'fuse.js'
 import { CheckIcon, ChevronDownIcon, SearchIcon } from 'lucide-react'
 import { Popover } from 'radix-ui'
-import * as React from 'react'
-import { cn } from '@/lib/utils'
-import { ScrollArea } from '@/components/ui/scroll-area'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react'
+import type {
+  ButtonHTMLAttributes,
+  HTMLAttributes,
+  InputHTMLAttributes,
+  ReactNode,
+} from 'react'
 import { Button } from '@/components/ui/button'
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/lib/utils'
 
 // OpenRouter model type
 interface OpenRouterModel {
@@ -32,11 +45,12 @@ interface ModelSelectorContextValue {
   setSearch: (search: string) => void
 }
 
-const ModelSelectorContext =
-  React.createContext<ModelSelectorContextValue | null>(null)
+const ModelSelectorContext = createContext<ModelSelectorContextValue | null>(
+  null,
+)
 
 function useModelSelector() {
-  const context = React.useContext(ModelSelectorContext)
+  const context = useContext(ModelSelectorContext)
   if (!context) {
     throw new Error('useModelSelector must be used within a ModelSelector')
   }
@@ -48,7 +62,7 @@ interface ModelSelectorProps {
   onValueChange?: (value: string) => void
   open?: boolean
   onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ModelSelector({
@@ -58,14 +72,14 @@ function ModelSelector({
   onOpenChange,
   children,
 }: ModelSelectorProps) {
-  const [internalOpen, setInternalOpen] = React.useState(false)
-  const [internalValue, setInternalValue] = React.useState<string | null>(null)
-  const [search, setSearch] = React.useState('')
+  const [internalOpen, setInternalOpen] = useState(false)
+  const [internalValue, setInternalValue] = useState<string | null>(null)
+  const [search, setSearch] = useState('')
 
   const open = openProp ?? internalOpen
   const setOpen = onOpenChange ?? setInternalOpen
   const selectedModel = value ?? internalValue
-  const setSelectedModel = React.useCallback(
+  const setSelectedModel = useCallback(
     (model: string) => {
       if (onValueChange) {
         onValueChange(model)
@@ -94,8 +108,8 @@ function ModelSelector({
   )
 }
 
-interface ModelSelectorTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  children?: React.ReactNode
+interface ModelSelectorTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  children?: ReactNode
 }
 
 function ModelSelectorTrigger({
@@ -121,8 +135,8 @@ function ModelSelectorTrigger({
   )
 }
 
-interface ModelSelectorContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ModelSelectorContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ModelSelectorContent({
@@ -133,7 +147,7 @@ function ModelSelectorContent({
   const { setSearch } = useModelSelector()
 
   // Clear search when closing
-  React.useEffect(() => {
+  useEffect(() => {
     return () => setSearch('')
   }, [setSearch])
 
@@ -157,7 +171,7 @@ function ModelSelectorContent({
   )
 }
 
-interface ModelSelectorInputProps extends React.InputHTMLAttributes<HTMLInputElement> {}
+interface ModelSelectorInputProps extends InputHTMLAttributes<HTMLInputElement> {}
 
 function ModelSelectorInput({ className, ...props }: ModelSelectorInputProps) {
   const { search, setSearch } = useModelSelector()
@@ -178,8 +192,8 @@ function ModelSelectorInput({ className, ...props }: ModelSelectorInputProps) {
   )
 }
 
-interface ModelSelectorListProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ModelSelectorListProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ModelSelectorList({
@@ -196,9 +210,9 @@ function ModelSelectorList({
   )
 }
 
-interface ModelSelectorGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ModelSelectorGroupProps extends HTMLAttributes<HTMLDivElement> {
   heading: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ModelSelectorGroup({
@@ -217,9 +231,9 @@ function ModelSelectorGroup({
   )
 }
 
-interface ModelSelectorItemProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ModelSelectorItemProps extends HTMLAttributes<HTMLDivElement> {
   value: string
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function ModelSelectorItem({
@@ -253,8 +267,8 @@ function ModelSelectorItem({
   )
 }
 
-interface ModelSelectorEmptyProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ModelSelectorEmptyProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ModelSelectorEmpty({
@@ -280,7 +294,7 @@ function ModelSelectorName({
   children,
   className,
   ...props
-}: React.HTMLAttributes<HTMLSpanElement>) {
+}: HTMLAttributes<HTMLSpanElement>) {
   return (
     <span className={cn('truncate', className)} {...props}>
       {children}
@@ -290,11 +304,11 @@ function ModelSelectorName({
 
 // Hook to fetch models from OpenRouter
 function useOpenRouterModels() {
-  const [models, setModels] = React.useState<Array<OpenRouterModel>>([])
-  const [isLoading, setIsLoading] = React.useState(true)
-  const [error, setError] = React.useState<string | null>(null)
+  const [models, setModels] = useState<Array<OpenRouterModel>>([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
 
-  React.useEffect(() => {
+  useEffect(() => {
     async function fetchModels() {
       try {
         const response = await fetch('https://openrouter.ai/api/v1/models')
@@ -333,7 +347,7 @@ function ModelSelectorFilteredList({
   const { search } = useModelSelector()
 
   // Create Fuse instance for fuzzy search
-  const fuse = React.useMemo(() => {
+  const fuse = useMemo(() => {
     return new Fuse(models, {
       keys: ['name', 'id'],
       threshold: 0.4, // 0 = exact match, 1 = match anything
@@ -344,7 +358,7 @@ function ModelSelectorFilteredList({
   }, [models])
 
   // Filter models based on search using Fuse.js fuzzy search
-  const filteredModels = React.useMemo(() => {
+  const filteredModels = useMemo(() => {
     if (!search.trim()) return models
 
     const results = fuse.search(search)
@@ -352,7 +366,7 @@ function ModelSelectorFilteredList({
   }, [models, search, fuse])
 
   // Group filtered models by provider
-  const groupedModels = React.useMemo(() => {
+  const groupedModels = useMemo(() => {
     return groupModelsByProvider(filteredModels)
   }, [filteredModels])
 

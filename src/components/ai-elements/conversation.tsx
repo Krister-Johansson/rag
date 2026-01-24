@@ -1,43 +1,50 @@
 'use client'
 
-import * as React from 'react'
 import { ChevronDownIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from 'react'
+import type { HTMLAttributes, ReactNode, RefObject } from 'react'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/lib/utils'
 
 interface ConversationContextValue {
-  scrollRef: React.RefObject<HTMLDivElement | null>
+  scrollRef: RefObject<HTMLDivElement | null>
   isAtBottom: boolean
   scrollToBottom: () => void
 }
 
-const ConversationContext =
-  React.createContext<ConversationContextValue | null>(null)
+const ConversationContext = createContext<ConversationContextValue | null>(null)
 
 function useConversation() {
-  const context = React.useContext(ConversationContext)
+  const context = useContext(ConversationContext)
   if (!context) {
     throw new Error('useConversation must be used within a Conversation')
   }
   return context
 }
 
-interface ConversationProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ConversationProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function Conversation({ className, children, ...props }: ConversationProps) {
-  const scrollRef = React.useRef<HTMLDivElement>(null)
-  const [isAtBottom, setIsAtBottom] = React.useState(true)
+  const scrollRef = useRef<HTMLDivElement>(null)
+  const [isAtBottom, setIsAtBottom] = useState(true)
 
-  const scrollToBottom = React.useCallback(() => {
+  const scrollToBottom = useCallback(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     const el = scrollRef.current
     if (!el) return
 
@@ -72,8 +79,8 @@ function Conversation({ className, children, ...props }: ConversationProps) {
   )
 }
 
-interface ConversationContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ConversationContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ConversationContent({
@@ -82,10 +89,10 @@ function ConversationContent({
   ...props
 }: ConversationContentProps) {
   const { scrollRef } = useConversation()
-  const endRef = React.useRef<HTMLDivElement>(null)
+  const endRef = useRef<HTMLDivElement>(null)
 
   // Auto-scroll to bottom when new content is added
-  React.useEffect(() => {
+  useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [children])
 
@@ -106,7 +113,7 @@ function ConversationContent({
 function ConversationScrollButton({
   className,
   ...props
-}: React.HTMLAttributes<HTMLButtonElement>) {
+}: HTMLAttributes<HTMLButtonElement>) {
   const { isAtBottom, scrollToBottom } = useConversation()
 
   if (isAtBottom) return null

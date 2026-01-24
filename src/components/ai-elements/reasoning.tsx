@@ -1,30 +1,31 @@
 'use client'
 
-import * as React from 'react'
 import { BrainIcon, ChevronDownIcon, LoaderIcon } from 'lucide-react'
 import { Collapsible as CollapsiblePrimitive } from 'radix-ui'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
 interface ReasoningContextValue {
   isStreaming: boolean
 }
 
-const ReasoningContext = React.createContext<ReasoningContextValue | null>(null)
+const ReasoningContext = createContext<ReasoningContextValue | null>(null)
 
 function useReasoning() {
-  const context = React.useContext(ReasoningContext)
+  const context = useContext(ReasoningContext)
   if (!context) {
     throw new Error('useReasoning must be used within a Reasoning component')
   }
   return context
 }
 
-interface ReasoningProps extends React.HTMLAttributes<HTMLDivElement> {
+interface ReasoningProps extends HTMLAttributes<HTMLDivElement> {
   open?: boolean
   defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
   isStreaming?: boolean
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function Reasoning({
@@ -36,11 +37,11 @@ function Reasoning({
   children,
   ...props
 }: ReasoningProps) {
-  const [isOpen, setIsOpen] = React.useState(defaultOpen)
-  const prevStreamingRef = React.useRef(isStreaming)
+  const [isOpen, setIsOpen] = useState(defaultOpen)
+  const prevStreamingRef = useRef(isStreaming)
 
   // Auto-open when streaming starts, auto-close when streaming ends
-  React.useEffect(() => {
+  useEffect(() => {
     if (isStreaming && !prevStreamingRef.current) {
       // Streaming started - open
       setIsOpen(true)
@@ -72,7 +73,7 @@ function Reasoning({
   )
 }
 
-interface ReasoningTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface ReasoningTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   duration?: number
 }
 
@@ -114,8 +115,8 @@ function ReasoningTrigger({
   )
 }
 
-interface ReasoningContentProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface ReasoningContentProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function ReasoningContent({
@@ -143,4 +144,4 @@ function ReasoningContent({
   )
 }
 
-export { Reasoning, ReasoningTrigger, ReasoningContent }
+export { Reasoning, ReasoningContent, ReasoningTrigger }

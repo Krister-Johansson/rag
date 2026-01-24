@@ -16,10 +16,11 @@ import { Button } from './ui/button'
 import { ScrollArea } from './ui/scroll-area'
 import { Tooltip, TooltipContent, TooltipTrigger } from './ui/tooltip'
 import { Progress } from './ui/progress'
+import type { ChangeEvent } from 'react'
 import type { Id } from 'convex/_generated/dataModel'
 import type { UploadStatus } from '@/lib/constants'
 import { UPLOAD_STATUS, UPLOAD_STATUS_CONFIG } from '@/lib/constants'
-import { cn } from '@/lib/utils'
+import { cn, formatFileSize } from '@/lib/utils'
 
 interface UploadWithProgressOptions {
   url: string
@@ -76,12 +77,6 @@ interface FileUpload {
   status: UploadStatus
 }
 
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return bytes + ' B'
-  if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'
-  return (bytes / (1024 * 1024)).toFixed(1) + ' MB'
-}
-
 export function ButtonUpload() {
   const generateUploadUrl = useMutation(api.upload.generateUploadUrl)
   const saveFile = useMutation(api.files.saveFile)
@@ -122,7 +117,7 @@ export function ButtonUpload() {
     setUploads((prev) => prev.map((u) => (u.id === id ? { ...u, status } : u)))
   }, [])
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       const files = Array.from(e.target.files)
       setSelectedFiles((prev) => [...prev, ...files])

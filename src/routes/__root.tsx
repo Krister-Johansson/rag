@@ -5,16 +5,16 @@ import {
   Scripts,
   createRootRouteWithContext,
 } from '@tanstack/react-router'
-import * as React from 'react'
 import appCss from '../styles.css?url'
+import type { ReactNode } from 'react'
 import type { QueryClient } from '@tanstack/react-query'
-import { TooltipProvider } from '@/components/ui/tooltip'
+import { AppSidebar } from '@/components/app-sidebar'
 import {
   SidebarInset,
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
-import { AppSidebar } from '@/components/app-sidebar'
+import { TooltipProvider } from '@/components/ui/tooltip'
 
 export const Route = createRootRouteWithContext<{
   queryClient: QueryClient
@@ -55,7 +55,7 @@ function RootComponent() {
   )
 }
 
-function RootDocument({ children }: { children: React.ReactNode }) {
+function RootDocument({ children }: { children: ReactNode }) {
   return (
     <html className="dark">
       <head>

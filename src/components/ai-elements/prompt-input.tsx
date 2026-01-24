@@ -1,13 +1,21 @@
 'use client'
 
-import * as React from 'react'
 import { SendIcon, SquareIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import { useCallback, useEffect, useRef } from 'react'
+import type {
+  ButtonHTMLAttributes,
+  FormEvent,
+  FormHTMLAttributes,
+  HTMLAttributes,
+  ReactNode,
+  TextareaHTMLAttributes,
+} from 'react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 
-interface PromptInputProps extends React.FormHTMLAttributes<HTMLFormElement> {
-  children: React.ReactNode
-  onSubmit?: (e: React.FormEvent) => void
+interface PromptInputProps extends FormHTMLAttributes<HTMLFormElement> {
+  children: ReactNode
+  onSubmit?: (e: FormEvent) => void
 }
 
 function PromptInput({
@@ -27,8 +35,8 @@ function PromptInput({
   )
 }
 
-interface PromptInputBodyProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface PromptInputBodyProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function PromptInputBody({
@@ -43,15 +51,15 @@ function PromptInputBody({
   )
 }
 
-interface PromptInputTextareaProps extends React.TextareaHTMLAttributes<HTMLTextAreaElement> {}
+interface PromptInputTextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {}
 
 function PromptInputTextarea({
   className,
   ...props
 }: PromptInputTextareaProps) {
-  const textareaRef = React.useRef<HTMLTextAreaElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
 
-  const adjustHeight = React.useCallback(() => {
+  const adjustHeight = useCallback(() => {
     const textarea = textareaRef.current
     if (textarea) {
       textarea.style.height = 'auto'
@@ -59,7 +67,7 @@ function PromptInputTextarea({
     }
   }, [])
 
-  React.useEffect(() => {
+  useEffect(() => {
     adjustHeight()
   }, [props.value, adjustHeight])
 
@@ -78,8 +86,8 @@ function PromptInputTextarea({
   )
 }
 
-interface PromptInputFooterProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface PromptInputFooterProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function PromptInputFooter({
@@ -97,8 +105,8 @@ function PromptInputFooter({
   )
 }
 
-interface PromptInputToolsProps extends React.HTMLAttributes<HTMLDivElement> {
-  children: React.ReactNode
+interface PromptInputToolsProps extends HTMLAttributes<HTMLDivElement> {
+  children: ReactNode
 }
 
 function PromptInputTools({
@@ -113,9 +121,9 @@ function PromptInputTools({
   )
 }
 
-interface PromptInputButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PromptInputButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   active?: boolean
-  children: React.ReactNode
+  children: ReactNode
 }
 
 function PromptInputButton({
@@ -142,7 +150,7 @@ function PromptInputButton({
   )
 }
 
-interface PromptInputSubmitProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+interface PromptInputSubmitProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   status?: 'ready' | 'streaming' | 'submitted' | 'error'
 }
 
@@ -173,9 +181,9 @@ function PromptInputSubmit({
 export {
   PromptInput,
   PromptInputBody,
-  PromptInputTextarea,
-  PromptInputFooter,
-  PromptInputTools,
   PromptInputButton,
+  PromptInputFooter,
   PromptInputSubmit,
+  PromptInputTextarea,
+  PromptInputTools,
 }
