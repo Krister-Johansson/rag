@@ -9,12 +9,12 @@ import { nitro } from 'nitro/vite'
 
 // Shared handler to suppress "use client" directive warnings
 const suppressUseClientWarnings = (
-  warning: { code?: string; message?: string },
-  warn: (warning: { code?: string; message?: string }) => void,
+  warning: { code?: string; message: string },
+  warn: (warning: string | { code?: string; message: string }) => void,
 ) => {
   if (
     warning.code === 'MODULE_LEVEL_DIRECTIVE' &&
-    warning.message?.includes('"use client"')
+    warning.message.includes('"use client"')
   ) {
     return
   }
