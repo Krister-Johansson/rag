@@ -1,5 +1,27 @@
 {
   "name": "rag",
+  "version": "0.1.0",
+  "description": "A proof of concept RAG (Retrieval-Augmented Generation) chat application built with React, Convex, and AI agents",
+  "author": "Krister Johansson",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Krister-Johansson/rag.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Krister-Johansson/rag/issues"
+  },
+  "homepage": "https://github.com/Krister-Johansson/rag#readme",
+  "keywords": [
+    "rag",
+    "retrieval-augmented-generation",
+    "ai",
+    "convex",
+    "react",
+    "chat",
+    "openrouter",
+    "tanstack"
+  ],
   "private": true,
   "type": "module",
   "scripts": {
